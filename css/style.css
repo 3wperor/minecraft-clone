@@ -1,0 +1,186 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+#crosshair::before, #crosshair::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+}
+#crosshair::before {
+  left: 9px; top: 0;
+  width: 2px; height: 20px;
+}
+#crosshair::after {
+  left: 0; top: 9px;
+  width: 20px; height: 2px;
+}
+
+#debug {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  color: #fff;
+  font: 13px/1.5 monospace;
+  text-shadow: 1px 1px 0 #000;
+  pointer-events: none;
+  white-space: pre;
+}
+
+#hotbar {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+}
+.slot {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 2px solid #777;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slot.selected {
+  border-color: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
+.slot canvas {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+.slot .num {
+  position: absolute;
+  left: 3px;
+  top: 1px;
+  color: #ddd;
+  font: 10px monospace;
+  text-shadow: 1px 1px 0 #000;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 25, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+#overlay.hidden {
+  display: none;
+}
+#panel {
+  background: #1c2230;
+  color: #eee;
+  padding: 28px 40px;
+  border-radius: 10px;
+  border: 1px solid #3a4660;
+  text-align: center;
+  max-width: 440px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+#panel h1 {
+  margin: 0 0 4px;
+  font-size: 34px;
+  letter-spacing: 2px;
+}
+#panel .subtitle {
+  margin: 0 0 18px;
+  color: #9ab;
+}
+#controls {
+  margin: 0 auto 20px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+#controls td {
+  padding: 2px 10px;
+  text-align: left;
+}
+#controls td:first-child {
+  color: #8fd3ff;
+  font-family: monospace;
+  text-align: right;
+}
+#panel button {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 12px;
+  font-size: 17px;
+  border-radius: 6px;
+  border: 1px solid #5a8;
+  background: #2e7d4f;
+  color: #fff;
+  cursor: pointer;
+}
+#panel button:hover {
+  background: #389459;
+}
+#panel button.secondary {
+  background: #36405a;
+  border-color: #56629a;
+  font-size: 13px;
+  padding: 8px;
+}
+#panel button.secondary:hover {
+  background: #424e6e;
+}
+#seedInfo {
+  color: #789;
+  font: 12px monospace;
+  margin: 12px 0 0;
+}
+.hint {
+  color: #678;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+#glError[hidden] {
+  display: none;
+}
+#glError {
+  position: fixed;
+  inset: 0;
+  background: #200;
+  color: #faa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 20;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blockcraft — a Minecraft clone</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="crosshair"></div>
+
+  <div id="debug"></div>
+
+  <div id="hotbar"></div>
+
+  <div id="overlay">
+    <div id="panel">
+      <h1>Blockcraft</h1>
+      <p class="subtitle">A Minecraft clone in JavaScript &amp; WebGL</p>
+      <table id="controls">
+        <tr><td>Mouse</td><td>Look around</td></tr>
+        <tr><td>W A S D</td><td>Move</td></tr>
+        <tr><td>Space</td><td>Jump / swim up</td></tr>
+        <tr><td>Ctrl</td><td>Sprint</td></tr>
+        <tr><td>F</td><td>Toggle fly mode (Space/Shift = up/down)</td></tr>
+        <tr><td>Left click</td><td>Break block</td></tr>
+        <tr><td>Right click</td><td>Place block</td></tr>
+        <tr><td>1–9 / Wheel</td><td>Select block</td></tr>
+        <tr><td>R</td><td>Return to spawn</td></tr>
+        <tr><td>Esc</td><td>Open this menu</td></tr>
+      </table>
+      <button id="playBtn">Click to play</button>
+      <button id="newWorldBtn" class="secondary">New world (deletes saved blocks)</button>
+      <p id="seedInfo"></p>
+      <p class="hint">Your block edits are saved automatically in this browser.</p>
+    </div>
+  </div>
+
+  <div id="glError" hidden>
+    <p>Sorry — your browser does not support WebGL2, which this game needs.</p>
+  </div>
+
+  <script src="js/noise.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
